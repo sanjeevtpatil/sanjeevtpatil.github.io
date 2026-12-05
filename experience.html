@@ -400,12 +400,13 @@ ul.plain .y{font-family:var(--mono);font-size:.82rem;color:var(--copper);font-va
 .tl .when{font-family:var(--mono);font-size:.78rem;color:var(--copper);letter-spacing:.04em}
 .tl .org{color:var(--muted);font-size:.94rem}
 .tl p.d{font-size:.94rem;color:var(--muted);max-width:68ch;margin-top:4px}
-/* Honours shown beside a timeline entry: PMRF in the site's blue, the Institute Best Research Award in gold */
+/* Honours shown beside a timeline entry: PMRF in the site's blue, the Institute Best Research Award in copper, the Institute Gold Medal in gold */
 .tl-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .hons{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .hon{--hc:var(--accent);display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;line-height:1.25;padding:4px 11px 4px 8px;border-radius:999px;color:color-mix(in srgb, var(--hc) 82%, var(--ink));background:color-mix(in srgb, var(--hc) 13%, transparent);border:1px solid color-mix(in srgb, var(--hc) 34%, transparent)}
 .hon svg{width:14px;height:14px;flex:none}
 .hon.gold{--hc:var(--q2);color:color-mix(in srgb, var(--hc) 66%, var(--ink))}
+.hon.best{--hc:var(--copper)}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px}
 .two h3.sub{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
 
@@ -613,9 +614,9 @@ footer{background:var(--hero-bg);color:var(--hero-muted);border-top:1px solid va
       <div>
         <h3 class="sub">Education</h3>
         <div class="timeline">
-          <div class="tl"><span class="when">2025</span><h3>PhD, Metallurgical and Materials Engineering</h3><span class="org">IIT Madras</span><div class="hons"><span class="hon gold"><svg aria-hidden="true"><use href="#i-medal"/></svg>Institute Best Research Award</span><span class="hon pmrf"><svg aria-hidden="true"><use href="#i-cap"/></svg>Prime Minister's Research Fellow (PMRF)</span></div></div>
+          <div class="tl"><span class="when">2025</span><h3>PhD, Metallurgical and Materials Engineering</h3><span class="org">IIT Madras</span><div class="hons"><span class="hon best"><svg aria-hidden="true"><use href="#i-spark"/></svg>Institute Best Research Award</span><span class="hon pmrf"><svg aria-hidden="true"><use href="#i-cap"/></svg>Prime Minister's Research Fellow (PMRF)</span></div></div>
           <div class="tl"><span class="when">2018 – 2025</span><h3>MS (Research), Metallurgical and Materials Engineering</h3><span class="org">IIT Madras · CGPA 9.04/10</span></div>
-          <div class="tl"><span class="when">2011 – 2015</span><h3>BTech, Metallurgical and Materials Engineering</h3><span class="org">VNIT Nagpur · CGPA 8.83/10 · Institute Gold Medal (Topper)</span></div>
+          <div class="tl"><span class="when">2011 – 2015</span><h3>BTech, Metallurgical and Materials Engineering</h3><span class="org">VNIT Nagpur · CGPA 8.83/10</span><div class="hons"><span class="hon gold"><svg aria-hidden="true"><use href="#i-medal"/></svg>Institute Gold Medal (Topper)</span></div></div>
         </div>
       </div>
     </div>
