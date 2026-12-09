@@ -1,0 +1,47 @@
+# Daily check: once Crossref has the DOI, and later the volume and pages, of a
+# paper listed in .github/doi-watch.json, update the site and publish it.
+name: DOI watch
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 09:00 IST every day
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write   # commit the updated pages
+  pages: write      # ask GitHub Pages to rebuild
+  actions: write    # keep this daily schedule switched on
+
+concurrency:
+  group: doi-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Ask Crossref and update the pages
+        run: python3 .github/scripts/doi_watch.py --message-file "$RUNNER_TEMP/message.txt"
+
+      - name: Commit and publish
+        run: |
+          if git diff --quiet; then
+            echo "No change today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -a -F "$RUNNER_TEMP/message.txt"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null \
+            || echo "Pages rebuild request not accepted; the push itself normally triggers it."
+
+      - name: Keep the daily schedule switched on
+        # GitHub pauses scheduled workflows after 60 days without repository activity.
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/doi-watch.yml/enable" || true

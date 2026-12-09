@@ -1,0 +1,23 @@
+{
+  "_about": "Papers whose DOI, volume or pages are still to come. The daily 'DOI watch' job (.github/workflows/doi-watch.yml) asks Crossref about each one and updates publications.html, index.html and sitemap.xml by itself. state: accepted (no DOI yet) -> online (DOI, no volume) -> final (volume and pages). To watch a new accepted paper, add an entry with state 'accepted' and doi null; 'since' is the acceptance date.",
+  "papers": [
+    {
+      "id": "J10",
+      "title": "Multiferroic magic: Review of bismuth ferrite processing, characterization, and devices",
+      "journal": "Materials Science in Semiconductor Processing",
+      "issn": ["1369-8001", "1873-4081"],
+      "since": "2026-12-01",
+      "doi": null,
+      "state": "accepted"
+    },
+    {
+      "id": "J9",
+      "title": "Percolation-network engineering in ceramic gas sensors: Design principles from optoelectronics and EMI shielding",
+      "journal": "Ceramics International",
+      "issn": ["0272-8842", "1873-3956"],
+      "since": "2026-11-01",
+      "doi": "10.1016/j.ceramint.2026.11.046",
+      "state": "online"
+    }
+  ]
+}
