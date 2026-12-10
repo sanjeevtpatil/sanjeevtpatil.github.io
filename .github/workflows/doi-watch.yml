@@ -39,6 +39,8 @@ jobs:
 
       - name: Google Scholar - citations
         if: ${{ !cancelled() }}
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python3 .github/scripts/scholar_sync.py --message-file "$RUNNER_TEMP/notes.txt"
 
       - name: Show what changed

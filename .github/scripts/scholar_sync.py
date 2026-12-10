@@ -9,26 +9,35 @@ public profile page once and updates:
 The site changes when a number changes, or, with unchanged numbers, once the
 "as of" date is a week old. Standard library only.
 
+Google Scholar refuses GitHub's servers, so the figures are read through
+SerpApi when the repository has a SERPAPI_KEY secret; without one the script
+tries Scholar directly and only warns when that is refused.
+
 Exit status 0 when the site is current or was updated, or when Scholar could
 not be read today; 1 when the page no longer has the expected shape, or when
-Scholar has not been readable for three weeks, so that GitHub reports it.
+(with a SerpApi key) Scholar has not been readable for three weeks, so that
+GitHub reports it.
 """
 import argparse
 import datetime
 import difflib
 import html
+import json
 import os
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from doi_watch import IST, norm, read, stamp, write  # noqa: E402
 
-PROFILE = "https://scholar.google.com/citations?user=W6-CSSYAAAAJ&hl=en"
+AUTHOR_ID = "W6-CSSYAAAAJ"
+PROFILE = f"https://scholar.google.com/citations?user={AUTHOR_ID}&hl=en"
+SERPAPI = "https://serpapi.com/search.json"
 UA = "Mozilla/5.0 (compatible; scholar-sync/1.0; +https://sanjeevtpatil.github.io/)"
 STALE_DAYS = 7      # refresh the "as of" date this often even without changes
 ALARM_DAYS = 21     # fail the run if Scholar has been unreadable this long
@@ -95,6 +104,39 @@ def fetch_profile():
             last = e
             time.sleep(30)
     raise ConnectionError(str(last))
+
+
+def fetch_serpapi(key):
+    """Same figures through SerpApi, which reads Scholar on our behalf.
+
+    Google Scholar refuses requests from GitHub's servers (HTTP 403), so with
+    a SERPAPI_KEY secret the job asks SerpApi instead (free plan: 250 lookups a
+    month; this job uses one a day). The key never appears in the log.
+    """
+    query = urllib.parse.urlencode({"engine": "google_scholar_author", "author_id": AUTHOR_ID,
+                                    "hl": "en", "num": 100, "api_key": key})
+    try:
+        req = urllib.request.Request(f"{SERPAPI}?{query}", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise ConnectionError(f"SerpApi answered {e.code}") from None
+    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        raise ConnectionError(f"SerpApi not reachable ({type(e).__name__})") from None
+    if data.get("error"):
+        raise ConnectionError(f"SerpApi: {str(data['error'])[:200]}")
+    table = {}
+    for row in (data.get("cited_by") or {}).get("table", []):
+        for k, v in row.items():
+            table[k] = (v or {}).get("all")
+    rows = []
+    for art in data.get("articles", []):
+        value = (art.get("cited_by") or {}).get("value")
+        rows.append([art.get("title", ""), int(value) if str(value).isdigit() else 0])
+    if not all(isinstance(table.get(k), int) for k in ("citations", "h_index", "i10_index")) or not rows:
+        return None
+    print(f"SerpApi answered: {len(rows)} articles")
+    return {"citations": table["citations"], "h": table["h_index"], "i10": table["i10_index"], "rows": rows}
 
 
 def parse_profile(page):
@@ -210,14 +252,22 @@ def main():
         return 1
     age = (today - now["date"]).days
 
+    key = os.environ.get("SERPAPI_KEY", "").strip()
     try:
-        page = open(args.page, encoding="utf-8").read() if args.page else fetch_profile()
-        data = parse_profile(page)
-        why = "the page did not contain the profile table (probably a robot check)" if not data else ""
+        if args.page:
+            data = parse_profile(open(args.page, encoding="utf-8").read())
+        elif key:
+            data = fetch_serpapi(key)
+        else:
+            data = parse_profile(fetch_profile())
+        why = "the answer did not contain the profile figures" if not data else ""
     except (ConnectionError, OSError) as e:
-        data, why = None, f"Scholar not reachable ({e})"
+        data, why = None, f"not reachable ({e})"
     if not data:
         msg = f"Google Scholar: {why}; site figures are from {now['date']} ({age} days old)"
+        if not key and not args.page:
+            print(f"::warning::{msg}. Scholar refuses GitHub's servers; add a SERPAPI_KEY secret to read it through SerpApi.")
+            return 0
         if age >= ALARM_DAYS:
             print(f"::error::{msg}")
             return 1
