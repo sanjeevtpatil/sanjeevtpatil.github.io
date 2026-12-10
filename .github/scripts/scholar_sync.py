@@ -81,7 +81,16 @@ def fetch_profile():
         try:
             req = urllib.request.Request(PROFILE, headers={"User-Agent": UA, "Accept-Language": "en"})
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode("utf-8", "replace")
+                page = r.read().decode("utf-8", "replace")
+                title = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
+                print(f"Scholar answered {r.status} from {r.geturl()}: {len(page)} bytes, "
+                      f"title {title.group(1).strip()[:80] if title else '(none)'!r}, "
+                      f"{page.count('gsc_rsb_std')} stat cells, {page.count('gsc_a_tr')} article rows")
+                return page
+        except urllib.error.HTTPError as e:
+            last = e
+            print(f"Scholar answered {e.code} from {e.geturl()}")
+            time.sleep(30)
         except (urllib.error.URLError, TimeoutError) as e:
             last = e
             time.sleep(30)
