@@ -13,5 +13,7 @@ Plain HTML site for GitHub Pages (no build step).
 
 - Optional custom domain: add a `CNAME` file containing the domain
 
-## Automatic DOI, volume and page updates
+## Automatic DOI, volume, page and citation updates
 `.github/workflows/doi-watch.yml` runs every day at 09:00 IST (and from the Actions tab with "Run workflow"). It asks Crossref about each paper in `.github/doi-watch.json` that is not yet final and, once the DOI exists and later once the volume and pages exist, rewrites that paper's entry in `publications.html` (and its structured data), the news link on `index.html` and `sitemap.xml`, then commits and publishes. To watch a newly accepted paper, add its entry to the list with `"state": "accepted"` and `"doi": null`.
+
+The same job then runs `.github/scripts/scholar_sync.py`, which reads the public Google Scholar profile and updates the citations, h-index and i10-index (home and publications pages) and each paper's "cited N×" count. It changes the site when a number changes, or refreshes the date once it is a week old. If Scholar cannot be read for three weeks, the run fails so that GitHub sends an email. "Run workflow" with *dry run* ticked shows what would change without publishing.

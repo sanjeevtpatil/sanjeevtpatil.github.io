@@ -222,7 +222,7 @@ def apply(paper, rec, changed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--message-file", help="write a commit message here when the site changed")
+    ap.add_argument("--message-file", help="append one line per change here (commit message body)")
     args = ap.parse_args()
 
     with open(WATCH, encoding="utf-8") as f:
@@ -275,8 +275,8 @@ def main():
         json.dump(watch, f, ensure_ascii=False, indent=2)
         f.write("\n")
     if args.message_file:
-        with open(args.message_file, "w", encoding="utf-8") as f:
-            f.write("Publications: update from Crossref\n\n" + "\n".join(notes) + "\n")
+        with open(args.message_file, "a", encoding="utf-8") as f:
+            f.write("\n".join(notes) + "\n")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
