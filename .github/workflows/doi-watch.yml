@@ -1,10 +1,9 @@
-# Daily check of Crossref and Google Scholar.
-#  - doi_watch.py: once Crossref has the DOI, and later the volume and pages, of
-#    a paper listed in .github/doi-watch.json, update that paper's entry.
-#  - scholar_sync.py: keep citations, h-index, i10-index and the per-paper
-#    "cited N x" counts in step with the Google Scholar profile.
-# Any change is committed and published.
-name: DOI and citation watch
+# Daily check of Crossref: once the DOI, and later the volume and pages, of a
+# paper listed in .github/doi-watch.json exist, update that paper's entry and
+# publish. Google Scholar figures are kept by hand (Scholar refuses GitHub's
+# servers); .github/scripts/scholar_sync.py --page <saved profile HTML> can
+# apply them.
+name: DOI watch
 
 on:
   schedule:
@@ -37,12 +36,6 @@ jobs:
       - name: Crossref - DOI, volume and pages
         run: python3 .github/scripts/doi_watch.py --message-file "$RUNNER_TEMP/notes.txt"
 
-      - name: Google Scholar - citations
-        if: ${{ !cancelled() }}
-        env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: python3 .github/scripts/scholar_sync.py --message-file "$RUNNER_TEMP/notes.txt"
-
       - name: Show what changed
         if: ${{ !cancelled() }}
         run: git diff --stat && git diff --word-diff=plain -U0 -- '*.html' | grep -E '^\{|\[-|\{\+' | cut -c1-400 || true
@@ -56,7 +49,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          { echo "Automatic update from Crossref and Google Scholar"; echo; cat "$RUNNER_TEMP/notes.txt"; } > "$RUNNER_TEMP/message.txt"
+          { echo "Automatic update from Crossref"; echo; cat "$RUNNER_TEMP/notes.txt"; } > "$RUNNER_TEMP/message.txt"
           git commit -a -F "$RUNNER_TEMP/message.txt"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null \
