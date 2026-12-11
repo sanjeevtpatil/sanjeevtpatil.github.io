@@ -5,16 +5,22 @@
       "id": "J10",
       "title": "Multiferroic magic: Review of bismuth ferrite processing, characterization, and devices",
       "journal": "Materials Science in Semiconductor Processing",
-      "issn": ["1369-8001", "1873-4081"],
+      "issn": [
+        "1369-8001",
+        "1873-4081"
+      ],
       "since": "2026-12-01",
-      "doi": null,
-      "state": "accepted"
+      "doi": "10.1016/j.mssp.2026.111510",
+      "state": "final"
     },
     {
       "id": "J9",
       "title": "Percolation-network engineering in ceramic gas sensors: Design principles from optoelectronics and EMI shielding",
       "journal": "Ceramics International",
-      "issn": ["0272-8842", "1873-3956"],
+      "issn": [
+        "0272-8842",
+        "1873-3956"
+      ],
       "since": "2026-11-01",
       "doi": "10.1016/j.ceramint.2026.11.046",
       "state": "online"
