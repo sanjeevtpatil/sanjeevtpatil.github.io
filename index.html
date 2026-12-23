@@ -500,6 +500,24 @@ a.mb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .md-t{color:var(--ink);font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .md-t b{font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--copper);margin-right:8px}
 .md-m{font-size:.78rem;color:var(--muted)} .md-m a{margin-left:8px;white-space:nowrap}
+/* left half: a dark panel in the page-head colours, so the headline and key numbers carry real contrast in both themes */
+.mom-grid{align-items:stretch}
+.mom-say{background:linear-gradient(160deg,var(--hero-bg) 0%,var(--hero-bg2) 100%);color:var(--hero-ink);border-radius:14px;padding:30px 30px 28px;box-shadow:var(--shadow)}
+.mom-say .kicker{color:var(--hero-copper)}
+.mom-tiles,.mom-cites{border-top-color:var(--hero-rule)}
+.mom-tiles b,.mc-n b{color:var(--hero-ink)}
+.mom-tiles b span,.mc-n b span{color:var(--hero-copper)}
+.mom-tiles small,.mom-tiles li>span,.mc-n>span,.mom-themes>span,.mc-bars span{color:var(--hero-muted)}
+.mom-say a{color:var(--hero-ink)}
+.mc-bars b{color:var(--hero-muted)} .mc-bars li.peak b{color:var(--hero-ink)}
+.mc-bars i{background:color-mix(in srgb, var(--hero-copper) 50%, var(--hero-bg));opacity:1}
+.mc-bars li.peak i{background:var(--hero-copper)}
+.mom-themes button{background:rgba(255,255,255,.05);border-color:var(--hero-rule);color:var(--hero-ink)}
+.mom-themes button b{color:var(--hero-muted)}
+.mom-themes button:hover{border-color:var(--hero-copper)}
+.mom-themes button[aria-pressed="true"]{background:var(--hero-copper);border-color:var(--hero-copper);color:#1b1108}
+.mom-themes button:focus-visible{outline-color:var(--hero-copper)}
+.mom-fig{display:flex;flex-direction:column;justify-content:center}
 /* blocks stack up, oldest first, when the chart scrolls into view; still for reduced motion and without scripts */
 @media (prefers-reduced-motion: no-preference){
   :root.js .mom:not(.in) a.mb,:root.js .mom:not(.in) .mtot,:root.js .mom:not(.in) .mtrend{opacity:0}
@@ -513,8 +531,8 @@ a.mb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @keyframes mom-draw{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px)}}
 @keyframes mom-fade{from{opacity:0}}
 @media (max-width:900px){ .mom-grid{grid-template-columns:1fr;gap:26px} section.band.mom{padding-block:44px} }
-@media (max-width:480px){ .mom-fig{padding:16px 14px 12px} .mom-chart{gap:8px} .mtrend{left:-4px;width:calc(100% + 8px)} a.mb{font-size:.62rem} .mb.q1::after{right:4px;width:4px;height:4px} .mom-tiles{gap:10px} .mom-tiles b{font-size:2rem} }
-@media print{ .mom-fig{box-shadow:none} .mom-themes{display:none !important} }
+@media (max-width:480px){ .mom-say{padding:24px 20px 22px} .mom-fig{padding:16px 14px 12px} .mom-chart{gap:8px} .mtrend{left:-4px;width:calc(100% + 8px)} a.mb{font-size:.62rem} .mb.q1::after{right:4px;width:4px;height:4px} .mom-tiles{gap:10px} .mom-tiles b{font-size:2rem} }
+@media print{ .mom-say{background:none !important;box-shadow:none} .mom-say *{color:#000 !important} .mom-fig{box-shadow:none} .mom-themes{display:none !important} }
 .contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .contact-grid div{display:grid;gap:4px;align-content:start;min-width:0}
 .contact-grid .label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--hero-copper)}
