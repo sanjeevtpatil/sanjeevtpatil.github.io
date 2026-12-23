@@ -427,60 +427,119 @@ ul.plain .y{font-family:var(--mono);font-size:.82rem;color:var(--copper);font-va
 .contact{background:linear-gradient(160deg,var(--hero-bg) 0%,var(--hero-bg2) 100%);color:var(--hero-ink)}
 .contact .sec-head p{color:var(--hero-muted)}
 .contact .sec-head h2::after{background:var(--hero-copper)}
-/* Research momentum: one block per journal article, conference paper and patent, stacked by year. Built by momentum() in build.py. */
+/* Research momentum: one block per journal article, conference paper and patent, stacked by year, with a trend line.
+   Built by momentum() in build.py; behaviour (stacking animation, theme chips, detail line) in script.html. */
 :root{--m-j:#a9571b;--m-c:#1f6fa8;--m-p:#3f8f4a;--m-ink:#fff}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--m-j:#cf7f40;--m-c:#4f9fd0;--m-p:#5fae58;--m-ink:#0e151b} }
 :root[data-theme="dark"]{--m-j:#cf7f40;--m-c:#4f9fd0;--m-p:#5fae58;--m-ink:#0e151b}
 section.band.mom{padding-block:56px;border-bottom:1px solid var(--rule)}
 .mom-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.mom-say{display:grid;gap:14px;align-content:center}
+.mom-say{display:grid;gap:18px;align-content:center}
 .mom-say h2{font-size:clamp(1.6rem,3vw,2.15rem)}
-.mom-sub{color:var(--muted);font-size:1rem} .mom-sub b{color:var(--ink);font-weight:600}
-.mom-key{list-style:none;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.86rem;color:var(--muted)}
-.mom-key li{display:inline-flex;align-items:center;gap:8px} .mom-key b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.mom-key .mb{width:18px;height:12px;border-radius:3px}
-.mom-fig{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:22px 26px 16px;min-width:0}
+.mom-tiles{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mom-tiles li{display:grid;gap:4px;align-content:start}
+.mom-tiles b{font-family:var(--display);font-size:2.3rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mom-tiles small{font-family:var(--body);font-size:.85rem;font-weight:400;color:var(--muted);margin-left:5px}
+.mom-tiles li>span{font-size:.84rem;color:var(--muted);line-height:1.35}
+/* citations per year, from the Google Scholar profile chart */
+.mom-cites{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:end;padding-top:16px;border-top:1px solid var(--rule)}
+.mc-n{display:grid;gap:4px;max-width:150px}
+.mc-n b{font-family:var(--display);font-size:2.3rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.mc-n>span{font-size:.84rem;color:var(--muted);line-height:1.35}
+.mc-bars{list-style:none;margin:0;padding:0;display:flex;gap:10px;align-items:end;justify-content:flex-start;height:86px}
+.mc-bars li{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:3px;width:52px;height:100%}
+.mc-bars b{font-size:.8rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;align-self:end;grid-row:1}
+.mc-bars i{grid-row:2;align-self:end;width:100%;height:calc(var(--h) * 100%);min-height:2px;background:var(--muted);opacity:.45;border-radius:4px 4px 0 0;transform-origin:bottom}
+.mc-bars li.peak i{background:var(--ink);opacity:1} .mc-bars li.peak b{color:var(--ink);font-weight:600}
+.mc-bars span{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.mom-themes{display:none;gap:8px}
+:root.js .mom-themes{display:grid}
+.mom-themes>span{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mom-themes div{display:flex;flex-wrap:wrap;gap:8px}
+.mom-themes button{font:inherit;font-size:.84rem;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.mom-themes button b{font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--muted)}
+.mom-themes button:hover{border-color:var(--accent)}
+.mom-themes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mom-themes button[aria-pressed="true"] b{color:inherit}
+.mom-themes button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.mom-fig{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:18px 26px 16px;min-width:0}
+.mom-key{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--muted)}
+.mom-key li{display:inline-flex;align-items:center;gap:6px} .mom-key b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.mom-key .mb{width:18px;height:12px;border-radius:3px;position:relative}
+.mom-plot{position:relative}
 .mom-chart{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;align-items:end;border-bottom:1px solid var(--rule)}
-.mcol{display:grid;justify-items:center;gap:6px;position:relative;padding-bottom:30px}
-.mtot{font-family:var(--display);font-size:1.5rem;font-weight:500;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.mcol{display:grid;justify-items:center;gap:16px;position:relative;padding-bottom:30px}
+.mtot{font-family:var(--display);font-size:1.5rem;font-weight:500;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;position:relative;z-index:1;text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 6px var(--card)}
 .mcol.peak .mtot{font-size:2.3rem;color:var(--ink)}
 .mstack{display:flex;flex-direction:column-reverse;gap:3px;width:100%;max-width:92px}
 .mb{--c:var(--m-j);display:block;background:var(--c);border-radius:4px}
 .mb.mC{--c:var(--m-c)} .mb.mP{--c:var(--m-p)}
-.mb.press{background:color-mix(in srgb, var(--c) 16%, transparent);box-shadow:inset 0 0 0 1.5px var(--c)}
-a.mb{position:relative;height:22px;font:500 .68rem/22px var(--mono);letter-spacing:.04em;text-align:center;color:var(--m-ink);text-decoration:none;transition:transform .15s,filter .15s}
-a.mb.press{color:var(--ink)}
-a.mb:hover,a.mb:focus-visible{transform:scale(1.06);filter:brightness(1.12);z-index:2}
-a.mb::after{content:attr(data-tip);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);width:max-content;max-width:210px;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:400 .76rem/1.35 var(--body);letter-spacing:0;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .12s;z-index:3}
-.mcol:first-child a.mb::after{right:auto;left:calc(100% + 8px)}
-@media (hover:hover){ a.mb:hover::after,a.mb:focus-visible::after{opacity:1} }
+.mb.q1::after{content:"";position:absolute;right:6px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--m-ink)}
+.mom-key .mb.q1::after{right:3px;width:4px;height:4px;margin-top:-2px}
+a.mb{position:relative;height:22px;font:500 .68rem/22px var(--mono);letter-spacing:.04em;text-align:center;color:var(--m-ink);text-decoration:none;transition:transform .15s,filter .15s,opacity .2s}
+a.mb:hover,a.mb:focus-visible,a.mb.sel{transform:scale(1.07);filter:brightness(1.12);z-index:2}
+a.mb.sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+a.mb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mom[data-focus] a.mb.dim{opacity:.2}
 .myear{position:absolute;bottom:6px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
 .mcol.peak .myear{color:var(--ink);font-weight:500}
 /* trend line through the yearly totals, drawn over the block tops */
-.mom-plot{position:relative}
-.mtrend{position:absolute;left:-7px;width:calc(100% + 14px);bottom:31px;overflow:visible;pointer-events:none}
+.mtrend{position:absolute;left:-7px;width:calc(100% + 14px);bottom:31px;overflow:visible;pointer-events:none;transition:opacity .2s}
+.mom[data-focus] .mtrend{opacity:.25}
 .mtrend path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .mt-l{stroke:var(--ink);stroke-width:2.5} .mt-h{stroke:var(--card);stroke-width:6;opacity:.85}
-.mtot{position:relative;z-index:1;text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 6px var(--card)}
 .mt-r{stroke:var(--card);stroke-width:13} .mt-d{stroke:var(--ink);stroke-width:8}
 .mt-key{width:22px;height:0;border-top:2.5px solid var(--ink);position:relative}
 .mt-key::after{content:"";position:absolute;left:7px;top:-5.5px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
-.mcol{gap:16px}
-.mom-note{font-size:.76rem;color:var(--muted);margin-top:10px}
+/* detail line: the block under the pointer, or the one last tapped */
+.mom-detail{margin-top:12px;min-height:6.4em;font-size:.84rem;line-height:1.4;display:grid;gap:2px;align-content:start}
+.md-hint{font-size:.76rem;color:var(--muted)}
+.md-t{color:var(--ink);font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.md-t b{font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--copper);margin-right:8px}
+.md-m{font-size:.78rem;color:var(--muted)} .md-m a{margin-left:8px;white-space:nowrap}
+/* left half: a dark panel in the page-head colours, so the headline and key numbers carry real contrast in both themes */
+.mom-grid{align-items:stretch}
+.mom-say{background:linear-gradient(160deg,var(--hero-bg) 0%,var(--hero-bg2) 100%);color:var(--hero-ink);border-radius:14px;padding:30px 30px 28px;box-shadow:var(--shadow)}
+.mom-say .kicker{color:var(--hero-copper)}
+.mom-tiles,.mom-cites{border-top-color:var(--hero-rule)}
+.mom-tiles b,.mc-n b{color:var(--hero-ink)}
+.mom-tiles b span,.mc-n b span{color:var(--hero-copper)}
+.mom-tiles small,.mom-tiles li>span,.mc-n>span,.mom-themes>span,.mc-bars span{color:var(--hero-muted)}
+.mom-say a{color:var(--hero-ink)}
+.mc-bars b{color:var(--hero-muted)} .mc-bars li.peak b{color:var(--hero-ink)}
+.mc-bars i{background:color-mix(in srgb, var(--hero-copper) 50%, var(--hero-bg));opacity:1}
+.mc-bars li.peak i{background:var(--hero-copper)}
+.mom-themes button{background:rgba(255,255,255,.05);border-color:var(--hero-rule);color:var(--hero-ink)}
+.mom-themes button b{color:var(--hero-muted)}
+.mom-themes button:hover{border-color:var(--hero-copper)}
+.mom-themes button[aria-pressed="true"]{background:var(--hero-copper);border-color:var(--hero-copper);color:#1b1108}
+.mom-themes button:focus-visible{outline-color:var(--hero-copper)}
+/* in dark mode the page itself is near the panel colour, so the panel is lifted a step and outlined, and the chart card with it */
+:root{--mom-a:var(--hero-bg);--mom-b:var(--hero-bg2);--mom-line:transparent}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--mom-a:#12384e;--mom-b:#1b5270;--mom-line:#2f6584} :root:not([data-theme="light"]) .mom-fig{background:#1b2a36;border-color:#33485a} }
+:root[data-theme="dark"]{--mom-a:#12384e;--mom-b:#1b5270;--mom-line:#2f6584} :root[data-theme="dark"] .mom-fig{background:#1b2a36;border-color:#33485a}
+.mom-say{background:linear-gradient(160deg,var(--mom-a) 0%,var(--mom-b) 100%);border:1px solid var(--mom-line)}
+.mom-tiles,.mom-cites{border-top-color:color-mix(in srgb, var(--hero-muted) 35%, transparent)}
+.mc-bars i{background:color-mix(in srgb, var(--hero-copper) 50%, var(--mom-a))}
+.mom-themes button{border-color:color-mix(in srgb, var(--hero-muted) 45%, transparent)}
+.mom-tiles small,.mom-tiles li>span,.mc-n>span,.mom-themes>span,.mc-bars span,.mc-bars b,.mom-themes button b{color:#c3d2dc}
+.mom[data-focus] a.mb.dim{opacity:.28}
+.mom-fig{display:flex;flex-direction:column;justify-content:center}
 /* blocks stack up, oldest first, when the chart scrolls into view; still for reduced motion and without scripts */
 @media (prefers-reduced-motion: no-preference){
-  :root.js .mom:not(.in) a.mb,:root.js .mom:not(.in) .mtot{opacity:0}
-  :root.js .mom.in a.mb{animation:mom-drop .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--col) * 160ms + var(--i) * 55ms)}
-  :root.js .mom:not(.in) .mtrend{opacity:0}
-  :root.js .mom.in .mtrend{animation:mom-draw 1.1s ease-out .7s both}
-  :root.js .mom.in .mtot{animation:mom-fade .4s ease both;animation-delay:calc(var(--col) * 160ms + var(--i) * 55ms + 120ms)}
+  :root.js .mom:not(.in) a.mb,:root.js .mom:not(.in) .mtot,:root.js .mom:not(.in) .mtrend{opacity:0}
+  :root.js .mom.in:not(.done) a.mb{animation:mom-drop .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--col) * 160ms + var(--i) * 55ms)}
+  :root.js .mom:not(.in) .mc-bars i{transform:scaleY(0)}
+  :root.js .mom.in .mc-bars i{transition:transform .8s cubic-bezier(.2,.8,.3,1) .5s}
+  :root.js .mom.in:not(.done) .mtrend{animation:mom-draw 1.1s ease-out .7s both}
+  :root.js .mom.in:not(.done) .mtot{animation:mom-fade .4s ease both;animation-delay:calc(var(--col) * 160ms + var(--i) * 55ms + 120ms)}
 }
 @keyframes mom-drop{from{opacity:0;transform:translateY(-26px)}}
 @keyframes mom-draw{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px)}}
 @keyframes mom-fade{from{opacity:0}}
 @media (max-width:900px){ .mom-grid{grid-template-columns:1fr;gap:26px} section.band.mom{padding-block:44px} }
-@media (max-width:480px){ .mom-fig{padding:18px 14px 12px} .mom-chart{gap:8px} .mtrend{left:-4px;width:calc(100% + 8px)} a.mb{font-size:.62rem} }
-@media print{ .mom-fig{box-shadow:none} a.mb::after{display:none} }
+@media (max-width:480px){ .mom-say{padding:24px 20px 22px} .mom-fig{padding:16px 14px 12px} .mom-chart{gap:8px} .mtrend{left:-4px;width:calc(100% + 8px)} a.mb{font-size:.62rem} .mb.q1::after{right:4px;width:4px;height:4px} .mom-tiles{gap:10px} .mom-tiles b{font-size:2rem} }
+@media print{ .mom-say{background:none !important;box-shadow:none} .mom-say *{color:#000 !important} .mom-fig{box-shadow:none} .mom-themes{display:none !important} }
 .contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .contact-grid div{display:grid;gap:4px;align-content:start;min-width:0}
 .contact-grid .label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--hero-copper)}
@@ -654,12 +713,12 @@ footer{background:var(--hero-bg);color:var(--hero-muted);border-top:1px solid va
     <p class="eyebrow">Publications</p>
     <h1>Publications and patents</h1>
     <p class="intro">Authors marked † contributed equally. Citation counts per paper are on <a href="https://scholar.google.com/citations?user=W6-CSSYAAAAJ&amp;hl=en">Google Scholar</a>.</p>
-    <div class="metrics" aria-label="Google Scholar metrics"><div><b>74</b><span>Citations</span></div><div><b>5</b><span>h-index</span></div><div><b>3</b><span>i10-index</span></div><small>Google Scholar, <time datetime="2026-12-16">16 Dec 2026</time></small></div>
+    <div class="metrics" aria-label="Google Scholar metrics"><div><b>74</b><span>Citations</span></div><div><b>5</b><span>h-index</span></div><div><b>3</b><span>i10-index</span></div><small>Google Scholar, <time datetime="2026-12-23">23 Dec 2026</time></small></div>
     <div class="jump"><a href="#journals">Journal articles</a><a href="#conference">Conference papers</a><a href="#patents">Patents</a><a href="#talks">Talks and posters</a></div>
   </div>
 </section>
 
-<section class="band mom" id="momentum"><div class="wrap"><div class="mom-grid"><div class="mom-say"><p class="kicker">Research momentum</p><h2>Nine research outputs in 2026, more than the three years before it combined.</h2><p class="mom-sub"><b>8 of 11</b> journal articles since 2025 · <b>3 sole-authored</b> in 2026</p><ul class="mom-key" aria-label="Legend"><li><i class="mb mJ"></i>Journal articles<b>11</b></li><li><i class="mb mC"></i>IEEE conference papers<b>3</b></li><li><i class="mb mP"></i>Patents<b>3</b></li><li><i class="mt-key"></i>Outputs per year</li></ul></div><div class="mom-fig"><div class="mom-plot"><ol class="mom-chart" aria-label="Research outputs by year"><li class="mcol" style="--col:0" aria-label="2023: 2 journal articles"><b class="mtot" style="--i:2">2</b><div class="mstack"><a class="mb mJ" style="--i:0" href="publications.html#journals" data-tip="Materials Letters" aria-label="J1, journal article, Materials Letters, 2023">J1</a><a class="mb mJ" style="--i:1" href="publications.html#journals" data-tip="Solar Energy" aria-label="J2, journal article, Solar Energy, 2023">J2</a></div><span class="myear">2023</span></li><li class="mcol" style="--col:1" aria-label="2024: 1 journal article, 1 patent"><b class="mtot" style="--i:2">2</b><div class="mstack"><a class="mb mJ" style="--i:0" href="publications.html#journals" data-tip="ACS Omega" aria-label="J3, journal article, ACS Omega, 2024">J3</a><a class="mb mP" style="--i:1" href="publications.html#patents" data-tip="Patent granted" aria-label="P1, patent, patent granted, 2024">P1</a></div><span class="myear">2024</span></li><li class="mcol" style="--col:2" aria-label="2025: 4 journal articles"><b class="mtot" style="--i:4">4</b><div class="mstack"><a class="mb mJ" style="--i:0" href="publications.html#journals" data-tip="Next Materials" aria-label="J4, journal article, Next Materials, 2025">J4</a><a class="mb mJ" style="--i:1" href="publications.html#journals" data-tip="Next Research" aria-label="J5, journal article, Next Research, 2025">J5</a><a class="mb mJ" style="--i:2" href="publications.html#journals" data-tip="Materialia" aria-label="J6, journal article, Materialia, 2025">J6</a><a class="mb mJ" style="--i:3" href="publications.html#journals" data-tip="Surfaces and Interfaces" aria-label="J7, journal article, Surfaces and Interfaces, 2025">J7</a></div><span class="myear">2025</span></li><li class="mcol peak" style="--col:3" aria-label="2026: 4 journal articles, 3 IEEE conference papers, 2 patents"><b class="mtot" style="--i:9">9</b><div class="mstack"><a class="mb mJ" style="--i:0" href="publications.html#journals" data-tip="Ceramics International" aria-label="J8, journal article, Ceramics International, 2026">J8</a><a class="mb mJ" style="--i:1" href="publications.html#journals" data-tip="Ceramics International, sole author" aria-label="J9, journal article, Ceramics International, sole author, 2026">J9</a><a class="mb mJ" style="--i:2" href="publications.html#journals" data-tip="Materials Science in Semiconductor Processing, sole author" aria-label="J10, journal article, Materials Science in Semiconductor Processing, sole author, 2026">J10</a><a class="mb mJ" style="--i:3" href="publications.html#journals" data-tip="Materials Letters, sole author" aria-label="J11, journal article, Materials Letters, sole author, 2026">J11</a><a class="mb mC" style="--i:4" href="publications.html#conference" data-tip="IEEE SEFET" aria-label="C1, IEEE conference paper, IEEE SEFET, 2026">C1</a><a class="mb mC" style="--i:5" href="publications.html#conference" data-tip="IEEE SEFET" aria-label="C2, IEEE conference paper, IEEE SEFET, 2026">C2</a><a class="mb mC" style="--i:6" href="publications.html#conference" data-tip="IEEE SEFET" aria-label="C3, IEEE conference paper, IEEE SEFET, 2026">C3</a><a class="mb mP" style="--i:7" href="publications.html#patents" data-tip="Patent filed" aria-label="P2, patent, patent filed, 2026">P2</a><a class="mb mP" style="--i:8" href="publications.html#patents" data-tip="Patent filed" aria-label="P3, patent, patent filed, 2026">P3</a></div><span class="myear">2026</span></li></ol><path class="mt-h" d="M12.50 183 L37.50 183 L62.50 133 L87.50 8"/><svg class="mtrend" viewBox="0 0 100 238" height="238" preserveAspectRatio="none" aria-hidden="true"><path class="mt-l" d="M12.50 183 L37.50 183 L62.50 133 L87.50 8"/><path class="mt-r" d="M12.50 183h0"/><path class="mt-d" d="M12.50 183h0"/><path class="mt-r" d="M37.50 183h0"/><path class="mt-d" d="M37.50 183h0"/><path class="mt-r" d="M62.50 133h0"/><path class="mt-d" d="M62.50 133h0"/><path class="mt-r" d="M87.50 8h0"/><path class="mt-d" d="M87.50 8h0"/></svg></div><p class="mom-note">One block per output, by year of publication, acceptance, patent grant or filing.</p></div></div></div></section>
+<section class="band mom" id="momentum"><div class="wrap"><div class="mom-grid"><div class="mom-say"><p class="kicker">Research momentum</p><h2>Nine research outputs in 2026, more than the three years before it combined.</h2><ul class="mom-tiles"><li><b><span data-count="8">8</span><small>of 11</small></b><span>journal articles since 2025</span></li><li><b><span data-count="7">7</span></b><span>articles in Q1 journals</span></li><li><b><span data-count="3">3</span></b><span>sole-authored in 2026</span></li></ul><div class="mom-cites"><div class="mc-n"><b><span data-count="74">74</span></b><span>citations on <a href="https://scholar.google.com/citations?user=W6-CSSYAAAAJ&amp;hl=en">Google Scholar</a>, by year</span></div><ol class="mc-bars" aria-label="Citations per year"><li class="" aria-label="2024: 6 citations"><b>6</b><i style="--h:0.154"></i><span>2024</span></li><li class="" aria-label="2025: 29 citations"><b>29</b><i style="--h:0.744"></i><span>2025</span></li><li class="peak" aria-label="2026: 39 citations"><b>39</b><i style="--h:1.000"></i><span>2026</span></li></ol></div><div class="mom-themes"><span>Highlight a theme</span><div role="group" aria-label="Highlight a research theme"><button type="button" aria-pressed="false" data-theme="gas">Gas sensing<b>6</b></button><button type="button" aria-pressed="false" data-theme="light">Light and energy<b>2</b></button><button type="button" aria-pressed="false" data-theme="mat">Functional materials<b>4</b></button><button type="button" aria-pressed="false" data-theme="bat">Battery safety<b>5</b></button></div></div></div><div class="mom-fig"><ul class="mom-key" aria-label="Legend"><li><i class="mb mJ"></i>Journal articles<b>11</b></li><li><i class="mb mC"></i>IEEE conference papers<b>3</b></li><li><i class="mb mP"></i>Patents<b>3</b></li><li><i class="mb mJ q1"></i>Q1 journal</li><li><i class="mt-key"></i>Outputs per year</li></ul><div class="mom-plot"><ol class="mom-chart" aria-label="Research outputs by year"><li class="mcol" style="--col:0" aria-label="2023: 2 journal articles"><b class="mtot" style="--i:2">2</b><div class="mstack"><a class="mb mJ" style="--i:0" href="https://doi.org/10.1016/j.matlet.2023.134390" data-theme="mat" data-t="Precursor-based bismuth ferrite ink for direct writing" data-m="Materials Letters · 2023 · Q2 · corresponding author · cited 12×" aria-label="J1, journal article, 2023: Precursor-based bismuth ferrite ink for direct writing">J1</a><a class="mb mJ q1" style="--i:1" href="https://doi.org/10.1016/j.solener.2023.112163" data-theme="light" data-t="Improving the photoresponse of magnetron sputtered titania films by optimizing substrate and electrode configuration" data-m="Solar Energy · 2023 · Q1 · cited 11×" aria-label="J2, journal article, 2023: Improving the photoresponse of magnetron sputtered titania films by optimizing substrate and electrode configuration">J2</a></div><span class="myear">2023</span></li><li class="mcol" style="--col:1" aria-label="2024: 1 journal article, 1 patent"><b class="mtot" style="--i:2">2</b><div class="mstack"><a class="mb mJ q1" style="--i:0" href="https://doi.org/10.1021/acsomega.4c04076" data-theme="gas" data-t="Bismuth ferrite–silver nanowire flexible nanocomposites for room-temperature nitrogen dioxide sensing" data-m="ACS Omega · 2024 · Q1 · cited 24×" aria-label="J3, journal article, 2024: Bismuth ferrite–silver nanowire flexible nanocomposites for room-temperature nitrogen dioxide sensing">J3</a><a class="mb mP" style="--i:1" href="publications.html#patents" data-theme="gas" data-t="Bismuth ferrite-based flexible device for room temperature gas sensing" data-m="Patil, A. Sudha, P. Swaminathan. Indian Patent 549328, granted 30 August 2024" aria-label="P1, patent, 2024: Bismuth ferrite-based flexible device for room temperature gas sensing">P1</a></div><span class="myear">2024</span></li><li class="mcol" style="--col:2" aria-label="2025: 4 journal articles"><b class="mtot" style="--i:4">4</b><div class="mstack"><a class="mb mJ q1" style="--i:0" href="https://doi.org/10.1016/j.nxmate.2024.100471" data-theme="gas" data-t="Flexible, frugal, and fast carbon dioxide sensing by bismuth ferrite-silver nanowires" data-m="Next Materials · 2025 · Q1 · corresponding author · cited 9×" aria-label="J4, journal article, 2025: Flexible, frugal, and fast carbon dioxide sensing by bismuth ferrite-silver nanowires">J4</a><a class="mb mJ" style="--i:1" href="https://doi.org/10.1016/j.nexres.2025.100204" data-theme="gas" data-t="A flexible room temperature nitrogen dioxide sensor based on tungsten oxide-silver nanowire composite" data-m="Next Research · 2025 · cited 6×" aria-label="J5, journal article, 2025: A flexible room temperature nitrogen dioxide sensor based on tungsten oxide-silver nanowire composite">J5</a><a class="mb mJ" style="--i:2" href="https://doi.org/10.1016/j.mtla.2025.102496" data-theme="mat" data-t="Percolation network-enabled bismuth ferrite nanocomposites as a Faraday cage" data-m="Materialia · 2025 · Q2 · cited 4×" aria-label="J6, journal article, 2025: Percolation network-enabled bismuth ferrite nanocomposites as a Faraday cage">J6</a><a class="mb mJ q1" style="--i:3" href="https://doi.org/10.1016/j.surfin.2025.105904" data-theme="light" data-t="Leaf-inspired flexible and transparent printed bismuth ferrite nanocomposite photodetectors" data-m="Surfaces and Interfaces · 2025 · Q1 · corresponding author · cited 5×" aria-label="J7, journal article, 2025: Leaf-inspired flexible and transparent printed bismuth ferrite nanocomposite photodetectors">J7</a></div><span class="myear">2025</span></li><li class="mcol peak" style="--col:3" aria-label="2026: 4 journal articles, 3 IEEE conference papers, 2 patents"><b class="mtot" style="--i:9">9</b><div class="mstack"><a class="mb mJ q1" style="--i:0" href="https://doi.org/10.1016/j.ceramint.2026.08.311" data-theme="gas" data-t="Silver nanowire-sensitized titanium dioxide for flexible, room temperature dual-gas sensing" data-m="Ceramics International · 2026 · Q1 · corresponding author · cited 2×" aria-label="J8, journal article, 2026: Silver nanowire-sensitized titanium dioxide for flexible, room temperature dual-gas sensing">J8</a><a class="mb mJ q1" style="--i:1" href="https://doi.org/10.1016/j.ceramint.2026.11.046" data-theme="gas" data-t="Percolation-network engineering in ceramic gas sensors: Design principles from optoelectronics and EMI shielding" data-m="Ceramics International · 2026 · Q1 · sole and corresponding author · review · cited 1×" aria-label="J9, journal article, 2026: Percolation-network engineering in ceramic gas sensors: Design principles from optoelectronics and EMI shielding">J9</a><a class="mb mJ q1" style="--i:2" href="https://doi.org/10.1016/j.mssp.2026.111510" data-theme="mat" data-t="Multiferroic magic: Review of bismuth ferrite processing, characterization, and devices" data-m="Materials Science in Semiconductor Processing · 2026 · Q1 · sole and corresponding author · review" aria-label="J10, journal article, 2026: Multiferroic magic: Review of bismuth ferrite processing, characterization, and devices">J10</a><a class="mb mJ" style="--i:3" href="https://doi.org/10.1016/j.matlet.2026.142170" data-theme="mat" data-t="Selective oxidation and crystallisation of melt-spun Cu–Zr–Ag metallic glass ribbons" data-m="Materials Letters · 2026 · Q2 · sole and corresponding author" aria-label="J11, journal article, 2026: Selective oxidation and crystallisation of melt-spun Cu–Zr–Ag metallic glass ribbons">J11</a><a class="mb mC" style="--i:4" href="https://doi.org/10.1109/sefet69291.2026.11687412" data-theme="bat" data-t="Energy-consistent multi-stage thermal-runaway surrogate and propagation phase maps for a reduced-order Li-ion pack" data-m="IEEE SEFET · 2026" aria-label="C1, IEEE conference paper, 2026: Energy-consistent multi-stage thermal-runaway surrogate and propagation phase maps for a reduced-order Li-ion pack">C1</a><a class="mb mC" style="--i:5" href="https://doi.org/10.1109/sefet69291.2026.11686975" data-theme="bat" data-t="Thermal runaway early warning champion: Optimal temperature sensor placement for core–surface state estimation" data-m="IEEE SEFET · 2026" aria-label="C2, IEEE conference paper, 2026: Thermal runaway early warning champion: Optimal temperature sensor placement for core–surface state estimation">C2</a><a class="mb mC" style="--i:6" href="https://doi.org/10.1109/sefet69291.2026.11687424" data-theme="bat" data-t="Sniffing out thermal runaway in energy storage systems via optimized gas sensor placement" data-m="IEEE SEFET · 2026" aria-label="C3, IEEE conference paper, 2026: Sniffing out thermal runaway in energy storage systems via optimized gas sensor placement">C3</a><a class="mb mP" style="--i:7" href="publications.html#patents" data-theme="bat" data-t="System and method for thermal event detection, risk prediction, and control in energy storage systems" data-m="Patil, S. Ghosh, P. Bharadwaj. Indian Application 202621069740, filed 3 June 2026" aria-label="P2, patent, 2026: System and method for thermal event detection, risk prediction, and control in energy storage systems">P2</a><a class="mb mP" style="--i:8" href="publications.html#patents" data-theme="bat" data-t="An integrated battery abuse test rig with controlled thermal and overcharge fault injection, multi-modal sensing, and staged protection interlock for thermal runaway characterization" data-m="Patil, S. Ghosh, P. Bharadwaj. Indian Application 202621065959, filed 25 May 2026" aria-label="P3, patent, 2026: An integrated battery abuse test rig with controlled thermal and overcharge fault injection, multi-modal sensing, and staged protection interlock for thermal runaway characterization">P3</a></div><span class="myear">2026</span></li></ol><svg class="mtrend" viewBox="0 0 100 238" height="238" preserveAspectRatio="none" aria-hidden="true"><path class="mt-h" d="M12.50 183 L37.50 183 L62.50 133 L87.50 8"/><path class="mt-l" d="M12.50 183 L37.50 183 L62.50 133 L87.50 8"/><path class="mt-r" d="M12.50 183h0"/><path class="mt-d" d="M12.50 183h0"/><path class="mt-r" d="M37.50 183h0"/><path class="mt-d" d="M37.50 183h0"/><path class="mt-r" d="M62.50 133h0"/><path class="mt-d" d="M62.50 133h0"/><path class="mt-r" d="M87.50 8h0"/><path class="mt-d" d="M87.50 8h0"/></svg></div><p class="mom-detail" aria-live="polite"><span class="md-hint">One block per output, by year of publication, patent grant or filing. Point at or tap a block to see it.</span></p></div></div></div></section>
 
 <section class="band" id="list">
   <div class="wrap">
@@ -679,47 +738,47 @@ footer{background:var(--hero-bg);color:var(--hero-muted);border-top:1px solid va
         <li><span class="n">J9</span><div><div class="pub-title">Percolation-network engineering in ceramic gas sensors: Design principles from optoelectronics and EMI shielding <span class="pill new" data-until="2027-02-28">New</span></div>
           <div class="pub-meta"><span class="me">S. Patil</span>. <i>Ceramics International</i> (2026), online November 2026</div>
           <p class="key"><span>Key result</span>Proposes three measurable network descriptors and predicts the percolation window in which a ceramic gas sensor keeps its gas response while its resistance drops by orders of magnitude.</p>
-          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">sole and corresponding author</span><span class="pill ghost">review</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 1×</span></div>
+          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">sole and corresponding author</span><span class="pill ghost">review</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 1×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.ceramint.2026.11.046">doi:10.1016/j.ceramint.2026.11.046</a></div></li>
         <li><span class="n">J8</span><div><div class="pub-title">Silver nanowire-sensitized titanium dioxide for flexible, room temperature dual-gas sensing</div>
           <div class="pub-meta"><span class="me">S. Patil</span><sup class="eq">†</sup>, A. Sudha<sup class="eq">†</sup>, G. Nagasarvari, P. Swaminathan. <i>Ceramics International</i> 52(26), 50672–50683 (2026)</div>
           <p class="key"><span>Key result</span>Senses 5 ppm NO₂ and 300 ppm CO₂ at 25 °C on bendable PET, and shows that humidity switches which gas the sensor favours.</p>
-          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">corresponding author</span><span class="pill ghost">† equal contribution</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 2×</span></div>
+          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">corresponding author</span><span class="pill ghost">† equal contribution</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 2×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.ceramint.2026.08.311">doi:10.1016/j.ceramint.2026.08.311</a></div></li>
         <li><span class="n">J7</span><div><div class="pub-title">Leaf-inspired flexible and transparent printed bismuth ferrite nanocomposite photodetectors</div>
           <div class="pub-meta"><span class="me">S. Patil</span>, P. Swaminathan. <i>Surfaces and Interfaces</i> 59, 105904 (2025)</div>
           <p class="key"><span>Key result</span>Printed, flexible and transparent photodetector reaching 530 mA W⁻¹ and a detectivity of 3.2 × 10⁷ Jones under white light.</p>
-          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">corresponding author</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 5×</span></div>
+          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">corresponding author</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 5×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.surfin.2025.105904">doi:10.1016/j.surfin.2025.105904</a></div></li>
         <li><span class="n">J6</span><div><div class="pub-title">Percolation network-enabled bismuth ferrite nanocomposites as a Faraday cage</div>
           <div class="pub-meta"><span class="me">S. Patil</span>, A. Kumar, P. Swaminathan. <i>Materialia</i> 42, 102496 (2025)</div>
           <p class="key"><span>Key result</span>38 dB (99.98%) X-band shielding from a BiFeO₃–Ag nanowire film on flexible PET, and 33.7 dB with only 25 wt% silver, slightly better than pure silver at the same loading.</p>
-          <div class="tags"><span class="q q2" title="Quartile 2 journal"><i></i><i></i><i></i><i></i>Q2</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 4×</span></div>
+          <div class="tags"><span class="q q2" title="Quartile 2 journal"><i></i><i></i><i></i><i></i>Q2</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 4×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.mtla.2025.102496">doi:10.1016/j.mtla.2025.102496</a></div></li>
         <li><span class="n">J5</span><div><div class="pub-title">A flexible room temperature nitrogen dioxide sensor based on tungsten oxide-silver nanowire composite</div>
           <div class="pub-meta"><span class="me">S. Patil</span><sup class="eq">†</sup>, A. Sudha<sup class="eq">†</sup>, P. Swaminathan. <i>Next Research</i> 2(2), 100204 (2025)</div>
           <p class="key"><span>Key result</span>Room-temperature NO₂ detection from 1 to 12 ppm with a 0.28 ppm detection limit, a 49 s response and a 14 s recovery.</p>
-          <div class="tags"><span class="q q0" title="New journal, not yet ranked">New journal</span><span class="pill ghost">† equal contribution</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 6×</span></div>
+          <div class="tags"><span class="q q0" title="New journal, not yet ranked">New journal</span><span class="pill ghost">† equal contribution</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 6×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.nexres.2025.100204">doi:10.1016/j.nexres.2025.100204</a></div></li>
         <li><span class="n">J4</span><div><div class="pub-title">Flexible, frugal, and fast carbon dioxide sensing by bismuth ferrite-silver nanowires</div>
           <div class="pub-meta"><span class="me">S. Patil</span>, A. Sudha, P. Swaminathan. <i>Next Materials</i> 6, 100471 (2025)</div>
           <p class="key"><span>Key result</span>Room-temperature CO₂ sensing at 300 ppm with a 7.2 s response, and 7.7 s when the sensor is bent.</p>
-          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">corresponding author</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 9×</span></div>
+          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill">corresponding author</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 9×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.nxmate.2024.100471">doi:10.1016/j.nxmate.2024.100471</a></div></li>
         <li><span class="n">J3</span><div><div class="pub-title">Bismuth ferrite–silver nanowire flexible nanocomposites for room-temperature nitrogen dioxide sensing</div>
           <div class="pub-meta"><span class="me">S. Patil</span>, S. Arumugam, P. Swaminathan. <i>ACS Omega</i> 9(26), 28978–28988 (2024)</div>
           <p class="key"><span>Key result</span>Room-temperature NO₂ detection down to 0.2 ppm, with 7 s response and 8.5 s recovery, still working when bent.</p>
-          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 24×</span></div>
+          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 24×</span></div>
           <a class="doi" href="https://doi.org/10.1021/acsomega.4c04076">doi:10.1021/acsomega.4c04076</a></div></li>
         <li><span class="n">J2</span><div><div class="pub-title">Improving the photoresponse of magnetron sputtered titania films by optimizing substrate and electrode configuration</div>
           <div class="pub-meta">A. Sudha, <span class="me">S. Patil</span><sup class="eq">†</sup>, A. Ashok<sup class="eq">†</sup>, S. K. Yadav, P. Swaminathan. <i>Solar Energy</i> 266, 112163 (2023)</div>
           <p class="key"><span>Key result</span>TiO₂ on silicon gives photocurrents an order of magnitude above earlier TiO₂/Si reports, and parallel electrodes beat series ones.</p>
-          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill ghost">† equal contribution</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 11×</span></div>
+          <div class="tags"><span class="q q1" title="Quartile 1 journal"><i></i><i></i><i></i><i></i>Q1</span><span class="pill ghost">† equal contribution</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 11×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.solener.2023.112163">doi:10.1016/j.solener.2023.112163</a></div></li>
         <li><span class="n">J1</span><div><div class="pub-title">Precursor-based bismuth ferrite ink for direct writing</div>
           <div class="pub-meta"><span class="me">S. Patil</span>, P. Swaminathan. <i>Materials Letters</i> 343, 134390 (2023)</div>
           <p class="key"><span>Key result</span>Binder-free precursor ink (60 mPa·s) that prints phase-pure BiFeO₃ onto glass substrates without repeated annealing.</p>
-          <div class="tags"><span class="q q2" title="Quartile 2 journal"><i></i><i></i><i></i><i></i>Q2</span><span class="pill">corresponding author</span><span class="pill cite" title="Google Scholar citations, 16 Dec 2026">cited 12×</span></div>
+          <div class="tags"><span class="q q2" title="Quartile 2 journal"><i></i><i></i><i></i><i></i>Q2</span><span class="pill">corresponding author</span><span class="pill cite" title="Google Scholar citations, 23 Dec 2026">cited 12×</span></div>
           <a class="doi" href="https://doi.org/10.1016/j.matlet.2023.134390">doi:10.1016/j.matlet.2023.134390</a></div></li>
       </ol>
     </div>
@@ -1100,12 +1159,46 @@ footer{background:var(--hero-bg);color:var(--hero-muted);border-top:1px solid va
     if(mq&&mq.addEventListener)mq.addEventListener('change',label);
   })();
 
-  // Research momentum: the blocks stack up the first time the chart scrolls into view.
+  // Research momentum: the blocks stack up the first time the chart scrolls into view; the key numbers count up; theme chips
+  // dim the other blocks; and the line under the chart describes the block under the pointer, or the one last tapped.
   (function(){
     var m=document.querySelector('.mom');if(!m)return;
-    if(!('IntersectionObserver' in window)){m.classList.add('in');return;}
-    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('in');io.disconnect();}},{threshold:0.35});
-    io.observe(m);
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function count(){
+      if(still)return;
+      m.querySelectorAll('[data-count]').forEach(function(el){
+        var n=+el.getAttribute('data-count'),t0=0;
+        (function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);})(performance.now());
+      });
+    }
+    function show(){m.classList.add('in');count();setTimeout(function(){m.classList.add('done');},2600);}
+    if(!('IntersectionObserver' in window))show();
+    else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){show();io.disconnect();}},{threshold:0.35});io.observe(m);}
+    var bricks=[].slice.call(m.querySelectorAll('a.mb')),chips=[].slice.call(m.querySelectorAll('.mom-themes button')),box=m.querySelector('.mom-detail'),hint=box.innerHTML,pinned=null;
+    function detail(a){
+      if(!a){box.innerHTML=hint;return;}
+      box.textContent='';
+      var t=document.createElement('span');t.className='md-t';var c=document.createElement('b');c.textContent=a.textContent;t.appendChild(c);t.appendChild(document.createTextNode(a.getAttribute('data-t')));
+      var d=document.createElement('span');d.className='md-m';d.textContent=a.getAttribute('data-m');
+      var l=document.createElement('a');l.href=a.getAttribute('href');l.textContent=/^https:\/\/doi\.org\//.test(l.href)?'Open paper →':'See in list →';d.appendChild(l);
+      box.appendChild(t);box.appendChild(d);
+    }
+    function pin(a){pinned=a;bricks.forEach(function(b){b.classList.toggle('sel',b===a);});detail(a);}
+    bricks.forEach(function(a){
+      a.addEventListener('mouseenter',function(){detail(a);});
+      a.addEventListener('mouseleave',function(){detail(pinned);});
+      a.addEventListener('focus',function(){detail(a);});
+      a.addEventListener('blur',function(){detail(pinned);});
+      a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();pin(pinned===a?null:a);});
+    });
+    chips.forEach(function(ch){
+      ch.addEventListener('click',function(){
+        var on=ch.getAttribute('aria-pressed')!=='true',key=ch.getAttribute('data-theme');
+        chips.forEach(function(c){c.setAttribute('aria-pressed',c===ch&&on?'true':'false');});
+        if(on)m.setAttribute('data-focus',key);else m.removeAttribute('data-focus');
+        bricks.forEach(function(b){b.classList.toggle('dim',on&&b.getAttribute('data-theme')!==key);});
+      });
+    });
   })();
 
   // "New" pills expire by themselves: each carries data-until (YYYY-MM-DD) and is removed after that day.
