@@ -421,6 +421,17 @@ section.band.mom{padding-block:56px;border-bottom:1px solid var(--rule)}
 .mom-tiles b{font-family:var(--display);font-size:2.3rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
 .mom-tiles small{font-family:var(--body);font-size:.85rem;font-weight:400;color:var(--muted);margin-left:5px}
 .mom-tiles li>span{font-size:.84rem;color:var(--muted);line-height:1.35}
+/* citations per year, from the Google Scholar profile chart */
+.mom-cites{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:end;padding-top:16px;border-top:1px solid var(--rule)}
+.mc-n{display:grid;gap:4px;max-width:150px}
+.mc-n b{font-family:var(--display);font-size:2.3rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.mc-n>span{font-size:.84rem;color:var(--muted);line-height:1.35}
+.mc-bars{list-style:none;margin:0;padding:0;display:flex;gap:10px;align-items:end;justify-content:flex-start;height:86px}
+.mc-bars li{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:3px;width:52px;height:100%}
+.mc-bars b{font-size:.8rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;align-self:end;grid-row:1}
+.mc-bars i{grid-row:2;align-self:end;width:100%;height:calc(var(--h) * 100%);min-height:2px;background:var(--muted);opacity:.45;border-radius:4px 4px 0 0;transform-origin:bottom}
+.mc-bars li.peak i{background:var(--ink);opacity:1} .mc-bars li.peak b{color:var(--ink);font-weight:600}
+.mc-bars span{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
 .mom-themes{display:none;gap:8px}
 :root.js .mom-themes{display:grid}
 .mom-themes>span{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -470,6 +481,8 @@ a.mb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion: no-preference){
   :root.js .mom:not(.in) a.mb,:root.js .mom:not(.in) .mtot,:root.js .mom:not(.in) .mtrend{opacity:0}
   :root.js .mom.in:not(.done) a.mb{animation:mom-drop .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--col) * 160ms + var(--i) * 55ms)}
+  :root.js .mom:not(.in) .mc-bars i{transform:scaleY(0)}
+  :root.js .mom.in .mc-bars i{transition:transform .8s cubic-bezier(.2,.8,.3,1) .5s}
   :root.js .mom.in:not(.done) .mtrend{animation:mom-draw 1.1s ease-out .7s both}
   :root.js .mom.in:not(.done) .mtot{animation:mom-fade .4s ease both;animation-delay:calc(var(--col) * 160ms + var(--i) * 55ms + 120ms)}
 }
