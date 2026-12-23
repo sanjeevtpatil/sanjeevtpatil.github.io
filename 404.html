@@ -494,6 +494,16 @@ a.mb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .mom-themes button:hover{border-color:var(--hero-copper)}
 .mom-themes button[aria-pressed="true"]{background:var(--hero-copper);border-color:var(--hero-copper);color:#1b1108}
 .mom-themes button:focus-visible{outline-color:var(--hero-copper)}
+/* in dark mode the page itself is near the panel colour, so the panel is lifted a step and outlined, and the chart card with it */
+:root{--mom-a:var(--hero-bg);--mom-b:var(--hero-bg2);--mom-line:transparent}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--mom-a:#12384e;--mom-b:#1b5270;--mom-line:#2f6584} :root:not([data-theme="light"]) .mom-fig{background:#1b2a36;border-color:#33485a} }
+:root[data-theme="dark"]{--mom-a:#12384e;--mom-b:#1b5270;--mom-line:#2f6584} :root[data-theme="dark"] .mom-fig{background:#1b2a36;border-color:#33485a}
+.mom-say{background:linear-gradient(160deg,var(--mom-a) 0%,var(--mom-b) 100%);border:1px solid var(--mom-line)}
+.mom-tiles,.mom-cites{border-top-color:color-mix(in srgb, var(--hero-muted) 35%, transparent)}
+.mc-bars i{background:color-mix(in srgb, var(--hero-copper) 50%, var(--mom-a))}
+.mom-themes button{border-color:color-mix(in srgb, var(--hero-muted) 45%, transparent)}
+.mom-tiles small,.mom-tiles li>span,.mc-n>span,.mom-themes>span,.mc-bars span,.mc-bars b,.mom-themes button b{color:#c3d2dc}
+.mom[data-focus] a.mb.dim{opacity:.28}
 .mom-fig{display:flex;flex-direction:column;justify-content:center}
 /* blocks stack up, oldest first, when the chart scrolls into view; still for reduced motion and without scripts */
 @media (prefers-reduced-motion: no-preference){
